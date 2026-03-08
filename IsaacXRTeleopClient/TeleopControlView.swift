@@ -104,15 +104,18 @@ extension TeleopControlView {
 
         func teleopStartButtonPressed() {
             teleopRunning = true
+            appModel.startBlueprintRelayIfNeeded()
             sendTeleopCommandToServer(command: startTeleopCommand)
         }
 
         func teleopStopButtonPressed() {
             teleopRunning = false
+            appModel.stopBlueprintRelayIfNeeded()
             sendTeleopCommandToServer(command: stopTeleopCommand)
         }
 
         func teleopResetButtonPressed() {
+            appModel.stopBlueprintRelayIfNeeded()
             sendTeleopCommandToServer(command: resetTeleopCommand)
         }
 

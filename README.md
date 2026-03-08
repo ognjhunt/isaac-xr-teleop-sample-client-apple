@@ -109,6 +109,22 @@ On your Apple Vision Pro:
    Teleoperation](https://isaac-sim.github.io/IsaacLab/main/source/how-to/cloudxr_teleoperation.html)
    for how to set up and run CloudXR Teleoperation with Isaac Lab.
 
+## BlueprintValidation Relay Integration
+
+This checkout has been patched to support an optional BlueprintValidation relay flow.
+
+When enabled in the app settings:
+
+- the app opens a TCP connection to the Blueprint relay on the remote GPU box
+- right-hand pose deltas and pinch state are forwarded as newline-delimited JSON packets
+- the relay can then feed those packets into `BlueprintValidation`'s `record-teleop --teleop-device vision_pro`
+
+Blueprint-side references:
+
+- `examples/vision_pro/BlueprintVisionProRelayClient.swift`
+- `docs/vision_pro_sample_client_hook.md`
+- `docs/vision_pro_teleop_setup.md`
+
 
 # Known Issues
 
@@ -119,4 +135,3 @@ If the client fails to build with the following signing errors, your Apple ID li
 To disable Low-Latency Streaming and build without ADP, delete the Code Signing Entitlements in Build Settings.
 
 ![](image/README/Delete_Entitlement.png)
-

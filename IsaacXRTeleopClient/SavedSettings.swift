@@ -13,7 +13,15 @@ import CloudXRKit
 
 struct SavedSettings {
     static private let ipAddressKey = "ipAddress"
+    static private let relayHostKey = "relayHost"
+    static private let relayPortKey = "relayPort"
+    static private let relayEnabledKey = "relayEnabled"
+    static private let pinchThresholdKey = "pinchThreshold"
 
     // The IP address of the remote host that is running a CloudXR server.
     @AppStorage(ipAddressKey) var ipAddress: String = ""
+    @AppStorage(relayHostKey) var relayHost: String = ""
+    @AppStorage(relayPortKey) var relayPort: Int = 49111
+    @AppStorage(relayEnabledKey) var relayEnabled: Bool = true
+    @AppStorage(pinchThresholdKey) var pinchThreshold: Double = 0.035
 }

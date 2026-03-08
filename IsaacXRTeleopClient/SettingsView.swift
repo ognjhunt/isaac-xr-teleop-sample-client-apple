@@ -34,6 +34,36 @@ struct SettingsView: View {
             .frame(height: 100, alignment: .top)
         }
         .padding()
+
+        Section(header: HStack {
+            Text("Blueprint Relay").font(.title2)
+            Spacer()
+        }) {
+            VStack(alignment: .leading, spacing: 12) {
+                Toggle("Enable Blueprint Relay", isOn: $viewModel.relayEnabled)
+                    .disabled(viewModel.disableRelaySettings)
+
+                TextField("Relay Host", text: $viewModel.relayHost)
+                    .textFieldStyle(.roundedBorder)
+                    .autocorrectionDisabled(true)
+                    .textInputAutocapitalization(.never)
+                    .disabled(viewModel.disableRelaySettings)
+
+                TextField("Relay Port", value: $viewModel.relayPort, format: .number)
+                    .textFieldStyle(.roundedBorder)
+                    .keyboardType(.numberPad)
+                    .disabled(viewModel.disableRelaySettings)
+
+                HStack {
+                    Text("Pinch Threshold")
+                    Spacer()
+                    Slider(value: $viewModel.pinchThreshold, in: 0.005...0.08)
+                }
+                .disabled(viewModel.disableRelaySettings)
+            }
+            .frame(height: 180, alignment: .top)
+        }
+        .padding()
     }
 }
 
@@ -72,6 +102,30 @@ extension SettingsView {
         
         var rightEyePosition: simd_float3 {
             return appModel.hmdProperties.rightEyeInDeviceSpace * 1000
+        }
+
+        var relayEnabled: Bool {
+            get { appModel.relayEnabled }
+            set { appModel.relayEnabled = newValue }
+        }
+
+        var relayHost: String {
+            get { appModel.relayHost }
+            set { appModel.relayHost = newValue }
+        }
+
+        var relayPort: Int {
+            get { appModel.relayPort }
+            set { appModel.relayPort = newValue }
+        }
+
+        var pinchThreshold: Double {
+            get { appModel.pinchThreshold }
+            set { appModel.pinchThreshold = newValue }
+        }
+
+        var disableRelaySettings: Bool {
+            disablePerRunParams
         }
     }
 }
